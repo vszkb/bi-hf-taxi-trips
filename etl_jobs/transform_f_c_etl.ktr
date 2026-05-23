@@ -431,7 +431,7 @@
     <created_date>2025/12/05 13:54:18.006</created_date>
     <modified_user>-</modified_user>
     <modified_date>2025/12/05 13:54:18.006</modified_date>
-    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -494,32 +494,32 @@
   <order>
     <hop>
       <from>Table input</from>
-      <to>Filter rows</to>
+      <to>Filter out null values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>User defined Java expression</from>
+      <from>convert fahrenheit to celsius</from>
       <to>Table output</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Filter rows</from>
-      <to>Sort rows</to>
+      <from>Filter out null values</from>
+      <to>Sort rows by date</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Sort rows</from>
-      <to>Group by</to>
+      <from>Sort rows by date</from>
+      <to>Group by date</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Group by</from>
-      <to>User defined Java expression</to>
+      <from>Group by date</from>
+      <to>convert fahrenheit to celsius</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>Filter rows</name>
+    <name>Filter out null values</name>
     <type>FilterRows</type>
     <description/>
     <distribute>Y</distribute>
@@ -529,7 +529,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <send_true_to>Sort rows</send_true_to>
+    <send_true_to>Sort rows by date</send_true_to>
     <send_false_to/>
     <compare>
       <condition>
@@ -559,7 +559,7 @@
     </GUI>
   </step>
   <step>
-    <name>Group by</name>
+    <name>Group by date</name>
     <type>GroupBy</type>
     <description/>
     <distribute>Y</distribute>
@@ -641,7 +641,7 @@
     </GUI>
   </step>
   <step>
-    <name>Sort rows</name>
+    <name>Sort rows by date</name>
     <type>SortRows</type>
     <description/>
     <distribute>Y</distribute>
@@ -702,170 +702,6 @@ WHERE weather_date >= DATE '2016-01-01'
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
-    <cached_row_meta_active>N</cached_row_meta_active>
-    <row-meta>
-      <value-meta>
-        <type>Date</type>
-        <storagetype>normal</storagetype>
-        <name>weather_date</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>weather_date</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol> </grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>BigNumber</type>
-        <storagetype>normal</storagetype>
-        <name>max_temp_f</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>max_temp_f</comments>
-        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>BigNumber</type>
-        <storagetype>normal</storagetype>
-        <name>min_temp_f</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>min_temp_f</comments>
-        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>BigNumber</type>
-        <storagetype>normal</storagetype>
-        <name>avg_temp_f</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>avg_temp_f</comments>
-        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>precip_raw</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>precip_raw</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol> </grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>snow_fall_raw</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>snow_fall_raw</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol> </grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>snow_depth_raw</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Table input</origin>
-        <comments>snow_depth_raw</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol> </grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>hu_HU</date_format_locale>
-        <date_format_timezone>Europe/Budapest</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-    </row-meta>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -965,8 +801,8 @@ WHERE weather_date >= DATE '2016-01-01'
     </GUI>
   </step>
   <step>
-    <name>User defined Java expression</name>
-    <type>Janino</type>
+    <name>convert fahrenheit to celsius</name>
+    <type>ScriptValueMod</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -975,102 +811,137 @@ WHERE weather_date >= DATE '2016-01-01'
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <formula>
-      <field_name>max_temp_c</field_name>
-      <formula_string>max_temp_f == null 
-  ? null 
-  : (max_temp_f.doubleValue() - 32.0) * 5.0 / 9.0
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>precip_mm</field_name>
-      <formula_string>(precip_raw != null &amp;&amp; precip_raw.equals("T"))
-  ? 0.01 * 25.4
-  : (precip_raw == null || precip_raw.trim().length() == 0
-      ? 0.0
-      : Double.valueOf(precip_raw) * 25.4)
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>is_trace_precip</field_name>
-      <formula_string>precip_raw != null &amp;&amp; precip_raw.equals("T")</formula_string>
-      <value_type>Boolean</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>min_temp_c</field_name>
-      <formula_string>min_temp_f == null 
-  ? null 
-  : (min_temp_f.doubleValue() - 32.0) * 5.0 / 9.0
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>avg_temp_c</field_name>
-      <formula_string>avg_temp_f == null 
-  ? null 
-  : (avg_temp_f.doubleValue() - 32.0) * 5.0 / 9.0
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>snow_fall_cm</field_name>
-      <formula_string>(snow_fall_raw != null &amp;&amp; snow_fall_raw.equals("T"))
-  ? 0.01 * 2.54
-  : (snow_fall_raw == null || snow_fall_raw.trim().length() == 0
-      ? 0.0
-      : Double.valueOf(snow_fall_raw) * 2.54)
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>is_trace_snow</field_name>
-      <formula_string>snow_fall_raw != null &amp;&amp; snow_fall_raw.equals("T")</formula_string>
-      <value_type>Boolean</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>snow_depth_cm</field_name>
-      <formula_string>(snow_depth_raw != null &amp;&amp; snow_depth_raw.equals("T"))
-  ? 0.01 * 2.54
-  : (snow_depth_raw == null || snow_depth_raw.trim().length() == 0
-      ? 0.0
-      : Double.valueOf(snow_depth_raw) * 2.54)
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>is_trace_snowdepth</field_name>
-      <formula_string>snow_depth_raw != null &amp;&amp; snow_depth_raw.equals("T")</formula_string>
-      <value_type>Boolean</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+
+// max_temp_c
+max_temp_c = (max_temp_f == null) ? null : (max_temp_f - 32.0) * 5.0 / 9.0;
+
+// min_temp_c
+min_temp_c = (min_temp_f == null) ? null : (min_temp_f - 32.0) * 5.0 / 9.0;
+
+// avg_temp_c
+avg_temp_c = (avg_temp_f == null) ? null : (avg_temp_f - 32.0) * 5.0 / 9.0;
+
+// precip_mm
+var precip_str = (precip_raw == null) ? "" : String(precip_raw).trim();
+if (precip_str.length == 0) {
+    precip_mm = 0.0;
+    is_trace_precip = false;
+} else if (precip_str == "T") {
+    precip_mm = 0.01 * 25.4;
+    is_trace_precip = true;
+} else {
+    precip_mm = parseFloat(precip_str) * 25.4;
+    is_trace_precip = false;
+}
+
+// snow_fall_cm
+var snow_str = (snow_fall_raw == null) ? "" : String(snow_fall_raw).trim();
+if (snow_str.length == 0) {
+    snow_fall_cm = 0.0;
+    is_trace_snow = false;
+} else if (snow_str == "T") {
+    snow_fall_cm = 0.01 * 2.54;
+    is_trace_snow = true;
+} else {
+    snow_fall_cm = parseFloat(snow_str) * 2.54;
+    is_trace_snow = false;
+}
+
+// snow_depth_cm
+var depth_str = (snow_depth_raw == null) ? "" : String(snow_depth_raw).trim();
+if (depth_str.length == 0) {
+    snow_depth_cm = 0.0;
+    is_trace_snowdepth = false;
+} else if (depth_str == "T") {
+    snow_depth_cm = 0.01 * 2.54;
+    is_trace_snowdepth = true;
+} else {
+    snow_depth_cm = parseFloat(depth_str) * 2.54;
+    is_trace_snowdepth = false;
+}</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>max_temp_c</name>
+        <rename>max_temp_c</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>precip_mm</name>
+        <rename>precip_mm</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_trace_precip</name>
+        <rename>is_trace_precip</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>min_temp_c</name>
+        <rename>min_temp_c</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>avg_temp_c</name>
+        <rename>avg_temp_c</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>snow_fall_cm</name>
+        <rename>snow_fall_cm</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_trace_snow</name>
+        <rename>is_trace_snow</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>snow_depth_cm</name>
+        <rename>snow_depth_cm</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_trace_snowdepth</name>
+        <rename>is_trace_snowdepth</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -1080,8 +951,8 @@ WHERE weather_date >= DATE '2016-01-01'
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1040</xloc>
-      <yloc>464</yloc>
+      <xloc>1024</xloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
