@@ -498,11 +498,11 @@
     </hop>
     <hop>
       <from>Filter out null values</from>
-      <to>convert mile to km</to>
+      <to>Covert miles and location check</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>convert mile to km</from>
+      <from>Covert miles and location check</from>
       <to>Table output</to>
       <enabled>Y</enabled>
     </hop>
@@ -739,8 +739,8 @@
     </GUI>
   </step>
   <step>
-    <name>convert mile to km</name>
-    <type>Janino</type>
+    <name>Covert miles and location check</name>
+    <type>ScriptValueMod</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -749,51 +749,70 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <formula>
-      <field_name>trip_distance_km</field_name>
-      <formula_string>trip_distance_miles == null ? null : trip_distance_miles.doubleValue() * 1.60934
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>is_valid_location</field_name>
-      <formula_string>pickup_longitude  != null &amp;&amp; pickup_latitude  != null &amp;&amp;
-dropoff_longitude != null &amp;&amp; dropoff_latitude != null &amp;&amp;
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
 
-pickup_longitude.doubleValue()  > -75 &amp;&amp; pickup_longitude.doubleValue()  &lt; -72 &amp;&amp;
-pickup_latitude.doubleValue()   >  40 &amp;&amp; pickup_latitude.doubleValue()   &lt;  42 &amp;&amp;
+// Mérföld -> km
+trip_distance_km = (trip_distance_miles == null) ? null : trip_distance_miles * 1.60934;
 
-dropoff_longitude.doubleValue() > -75 &amp;&amp; dropoff_longitude.doubleValue() &lt; -72 &amp;&amp;
-dropoff_latitude.doubleValue()  >  40 &amp;&amp; dropoff_latitude.doubleValue()  &lt;  42
-</formula_string>
-      <value_type>Boolean</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>is_valid_fare</field_name>
-      <formula_string>total_amount != null &amp;&amp; total_amount.doubleValue() >= 0.0
-</formula_string>
-      <value_type>Boolean</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>trip_duration_min</field_name>
-      <formula_string>(tpep_dropoff_datetime == null || tpep_pickup_datetime == null)
-  ? null
-  : (tpep_dropoff_datetime.getTime() - tpep_pickup_datetime.getTime()) / 60000.0
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
+// Érvényes helyszín
+is_valid_location = (
+    pickup_longitude != null &amp;&amp; pickup_latitude != null &amp;&amp;
+    dropoff_longitude != null &amp;&amp; dropoff_latitude != null &amp;&amp;
+    pickup_longitude > -75 &amp;&amp; pickup_longitude &lt; -72 &amp;&amp;
+    pickup_latitude > 40 &amp;&amp; pickup_latitude &lt; 42 &amp;&amp;
+    dropoff_longitude > -75 &amp;&amp; dropoff_longitude &lt; -72 &amp;&amp;
+    dropoff_latitude > 40 &amp;&amp; dropoff_latitude &lt; 42
+);
+
+// Érvényes viteldíj
+is_valid_fare = (total_amount != null &amp;&amp; total_amount >= 0.0);
+
+// Utazás időtartama percben
+trip_duration_min = (tpep_dropoff_datetime == null || tpep_pickup_datetime == null)
+    ? null
+    : (tpep_dropoff_datetime.getTime() - tpep_pickup_datetime.getTime()) / 60000.0;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>trip_distance_km</name>
+        <rename>trip_distance_km</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_valid_location</name>
+        <rename>is_valid_location</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_valid_fare</name>
+        <rename>is_valid_fare</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>trip_duration_min</name>
+        <rename>trip_duration_min</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -803,7 +822,7 @@ dropoff_latitude.doubleValue()  >  40 &amp;&amp; dropoff_latitude.doubleValue() 
       </output>
     </remotesteps>
     <GUI>
-      <xloc>592</xloc>
+      <xloc>624</xloc>
       <yloc>304</yloc>
       <draw>Y</draw>
     </GUI>

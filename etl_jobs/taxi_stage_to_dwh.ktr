@@ -746,7 +746,7 @@ WHERE t.is_valid_location = true;
   </step>
   <step>
     <name>group coordinates &amp; calculate tip rate</name>
-    <type>Janino</type>
+    <type>ScriptValueMod</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -755,49 +755,68 @@ WHERE t.is_valid_location = true;
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <formula>
-      <field_name>tip_rate</field_name>
-      <formula_string>(base_fare_before_tip == null || base_fare_before_tip.doubleValue() == 0.0)
-  ? null
-  : tip_amount.doubleValue() / base_fare_before_tip.doubleValue()
-</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>pickup_lat_round</field_name>
-      <formula_string>(double) Math.round( pickup_latitude * 100.0 ) / 100.0</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>pickup_lon_round</field_name>
-      <formula_string>(double) Math.round( pickup_longitude * 100.0 ) / 100.0</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>dropoff_lat_round</field_name>
-      <formula_string>(double) Math.round( dropoff_latitude * 100.0 ) / 100.0</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>dropoff_lon_round</field_name>
-      <formula_string>(double) Math.round( dropoff_longitude * 100.0 ) / 100.0</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+
+// tip rate
+tip_rate = (base_fare_before_tip == null || base_fare_before_tip == 0.0)
+    ? null
+    : tip_amount / base_fare_before_tip;
+
+// koordináták kerekítése
+pickup_lat_round    = Math.round(pickup_latitude  * 100.0) / 100.0;
+pickup_lon_round    = Math.round(pickup_longitude * 100.0) / 100.0;
+dropoff_lat_round   = Math.round(dropoff_latitude  * 100.0) / 100.0;
+dropoff_lon_round   = Math.round(dropoff_longitude * 100.0) / 100.0;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>tip_rate</name>
+        <rename>tip_rate</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>pickup_lat_round</name>
+        <rename>pickup_lat_round</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>pickup_lon_round</name>
+        <rename>pickup_lon_round</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>dropoff_lat_round</name>
+        <rename>dropoff_lat_round</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>dropoff_lon_round</name>
+        <rename>dropoff_lon_round</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
